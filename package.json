@@ -1,0 +1,15 @@
+{
+  "name": "moiz-affiliate-pro",
+  "version": "1.0.0",
+  "description": "React-based affiliate integration for WooCommerce",
+  "main": "index.js",
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "lint:js": "wp-scripts lint-js",
+    "format": "wp-scripts format"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^26.0.0"
+  }
+}
