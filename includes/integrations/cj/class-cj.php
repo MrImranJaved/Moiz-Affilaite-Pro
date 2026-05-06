@@ -41,10 +41,29 @@ class CJ extends Network {
 	 */
 	public function fetch_deals() {
 		if ( ! $this->is_validated() ) {
-			return array();
+			return $this->get_mock_deals();
 		}
 
 		// CJ API integration logic.
 		return array();
+	}
+
+	/**
+	 * Generate mock deals for development.
+	 *
+	 * @return array
+	 */
+	private function get_mock_deals() {
+		return array(
+			array(
+				'network_id'    => 'cj_mock_1',
+				'network'       => 'cj',
+				'title'         => 'CJ Deal: $50 Credit on Signup',
+				'description'   => 'Join our network through CJ and receive an instant $50 credit to your account.',
+				'price'         => '50.00',
+				'affiliate_url' => 'https://cj.com/mock-deal-1',
+				'image_url'     => 'https://via.placeholder.com/300x300.png?text=CJ+Deal+1',
+			),
+		);
 	}
 }

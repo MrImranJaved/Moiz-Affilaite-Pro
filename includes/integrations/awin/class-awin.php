@@ -41,10 +41,29 @@ class AWIN extends Network {
 	 */
 	public function fetch_deals() {
 		if ( ! $this->is_validated() ) {
-			return array();
+			return $this->get_mock_deals();
 		}
 
 		// AWIN API integration logic.
 		return array();
+	}
+
+	/**
+	 * Generate mock deals for development.
+	 *
+	 * @return array
+	 */
+	private function get_mock_deals() {
+		return array(
+			array(
+				'network_id'    => 'awin_mock_1',
+				'network'       => 'awin',
+				'title'         => 'AWIN Special: 15% Cashback',
+				'description'   => 'Shop through our AWIN link and get 15% cashback on all electronics.',
+				'price'         => '0.00',
+				'affiliate_url' => 'https://awin.com/mock-deal-1',
+				'image_url'     => 'https://via.placeholder.com/300x300.png?text=AWIN+Deal+1',
+			),
+		);
 	}
 }

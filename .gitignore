@@ -9,3 +9,4 @@ Thumbs.db
 phpcs.xml
 package-lock.json
 composer.lock
+release/

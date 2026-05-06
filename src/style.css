@@ -1,70 +1,197 @@
+:root {
+    --moiz-primary: #6366f1;
+    --moiz-primary-hover: #4f46e5;
+    --moiz-bg-sidebar: #0f172a;
+    --moiz-bg-main: #f8fafc;
+    --moiz-text-muted: #64748b;
+    --moiz-text-main: #1e293b;
+    --moiz-card-bg: #ffffff;
+    --moiz-sidebar-width: 260px;
+    --moiz-radius: 12px;
+}
+
 .moiz-affiliate-pro-admin {
-	padding: 20px;
-	max-width: 1200px;
+    display: flex;
+    min-height: calc(100vh - 32px);
+    background: var(--moiz-bg-main);
+    margin-left: -20px; /* Offset WP margin */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 
-.admin-header {
-	margin-bottom: 30px;
-	border-bottom: 2px solid #ddd;
-	padding-bottom: 10px;
+/* Sidebar Styling */
+.moiz-sidebar {
+    width: var(--moiz-sidebar-width);
+    background: var(--moiz-bg-sidebar);
+    color: #fff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
 }
 
-.admin-header h1 {
-	font-size: 2.5rem;
-	font-weight: 700;
-	margin: 0;
-	color: #1e1e1e;
+.moiz-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
 }
 
-.moiz-tabs .components-tab-panel__tabs {
-	background: #fff;
-	border-radius: 8px 8px 0 0;
-	box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+.moiz-sidebar-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--moiz-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
 }
 
-.tab-content {
-	background: #fff;
-	padding: 30px;
-	border-radius: 0 0 8px 8px;
-	box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+.moiz-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.components-button.is-primary {
-	background: #2271b1;
-	border-radius: 4px;
-	font-weight: 600;
-	padding: 8px 24px;
+.moiz-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--moiz-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #94a3b8;
+    text-decoration: none;
 }
 
-.components-panel__body {
-	border: 1px solid #e2e8f0;
-	margin-bottom: 15px;
-	border-radius: 6px;
+.moiz-nav-item:hover, .moiz-nav-item.is-active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
-.network-status {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 10px;
-	background: #f0fdf4;
-	border-radius: 4px;
-	font-size: 0.9rem;
-	color: #166534;
-	margin-top: 10px;
+.moiz-nav-item.is-active {
+    background: var(--moiz-primary);
 }
 
-.status-dot {
-	width: 8px;
-	height: 8px;
-	background: #22c55e;
-	border-radius: 50%;
-	display: inline-block;
-	box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+/* Main Content Area */
+.moiz-main-content {
+    flex: 1;
+    margin-left: var(--moiz-sidebar-width);
+    padding: 40px;
+    max-width: 1200px;
 }
 
-.moiz-notice {
-	margin-bottom: 20px;
-	border-radius: 8px;
-	box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+.moiz-view-header {
+    margin-bottom: 32px;
 }
+
+.moiz-view-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    color: var(--moiz-text-main);
+}
+
+.moiz-view-header p {
+    color: var(--moiz-text-muted);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Documentation Search */
+.moiz-search-box {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.moiz-search-input {
+    width: 100% !important;
+    padding: 12px 16px 12px 40px !important;
+    border-radius: var(--moiz-radius) !important;
+    border: 1px solid #e2e8f0 !important;
+    font-size: 1rem !important;
+    background: #fff !important;
+}
+
+.moiz-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--moiz-text-muted);
+}
+
+.moiz-doc-card {
+    background: #fff;
+    border-radius: var(--moiz-radius);
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.moiz-doc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Feed Configuration Card */
+.moiz-feed-config {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    color: #fff;
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.moiz-feed-info h3 {
+    margin: 0 0 8px 0;
+    color: #fff;
+}
+
+.moiz-toggle-group {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 12px;
+    display: flex;
+    gap: 4px;
+}
+
+.moiz-toggle-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.moiz-toggle-btn.is-active {
+    background: #fff;
+    color: var(--moiz-primary);
+}
+
+/* Responsive Grid */
+.moiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.moiz-animate-fade {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* WP Admin Overrides */
+#wpcontent { padding-left: 0 !important; }
+#wpfooter { display: none; }

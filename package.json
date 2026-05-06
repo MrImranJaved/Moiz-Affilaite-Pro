@@ -11,9 +11,11 @@
     "lint:css": "wp-scripts lint-style",
     "lint:php": "composer run lint",
     "format": "wp-scripts format",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "release": "powershell -ExecutionPolicy Bypass -File bin/release.ps1"
   },
   "devDependencies": {
+    "@wordpress/icons": "^13.0.0",
     "@wordpress/scripts": "^26.0.0",
     "husky": "^8.0.3",
     "lint-staged": "^13.2.2"
