@@ -3,6 +3,7 @@
  * WooCommerce Bridge Class.
  *
  * @package Moiz\AffiliatePro\WooCommerce
+ * @since 1.0.0
  */
 
 namespace Moiz\AffiliatePro\WooCommerce;
@@ -13,6 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Bridge Class.
+ *
+ * @package Moiz\AffiliatePro\WooCommerce
+ * @since 1.0.0
  */
 class Bridge {
 
@@ -72,7 +76,7 @@ class Bridge {
 		$product->set_description( $data['description'] );
 		$product->set_regular_price( $data['price'] );
 		$product->set_product_url( $data['affiliate_url'] );
-		$product->set_button_text( sprintf( __( 'Buy on %s', 'moiz-affiliate-pro' ), strtoupper( $data['network'] ) ) );
+		$product->set_button_text( sprintf( __( 'Buy on %1$s', 'moiz-affiliate-pro' ), strtoupper( $data['network'] ) ) );
 		$product->set_status( 'publish' );
 
 		// Save to get ID if new.
@@ -81,7 +85,7 @@ class Bridge {
 		if ( $product_id ) {
 			update_post_meta( $product_id, '_moiz_network_id', $data['network_id'] );
 			update_post_meta( $product_id, '_moiz_network_type', $data['network'] );
-			
+
 			// Handle image if provided.
 			if ( ! empty( $data['image_url'] ) && ! has_post_thumbnail( $product_id ) ) {
 				$this->attach_external_image( $product_id, $data['image_url'] );
@@ -144,7 +148,7 @@ class Bridge {
 		if ( $product->is_type( 'external' ) ) {
 			$network = get_post_meta( $product->get_id(), '_moiz_network_type', true );
 			if ( $network ) {
-				return sprintf( __( 'View Deal on %s', 'moiz-affiliate-pro' ), strtoupper( $network ) );
+				return sprintf( __( 'View Deal on %1$s', 'moiz-affiliate-pro' ), strtoupper( $network ) );
 			}
 		}
 		return $text;

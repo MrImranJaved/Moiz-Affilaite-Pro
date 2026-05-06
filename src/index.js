@@ -5,9 +5,9 @@ import './style.css';
 /**
  * Initialize the React application.
  */
-document.addEventListener('DOMContentLoaded', () => {
-	const rootElement = document.getElementById('moiz-affiliate-pro-root');
-	if (rootElement) {
-		render(<App />, rootElement);
+document.addEventListener( 'DOMContentLoaded', () => {
+	const rootElement = document.getElementById( 'moiz-affiliate-pro-root' );
+	if ( rootElement ) {
+		render( <App />, rootElement );
 	}
-});
+} );

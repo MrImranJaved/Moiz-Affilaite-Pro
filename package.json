@@ -7,9 +7,24 @@
     "start": "wp-scripts start",
     "build": "wp-scripts build",
     "lint:js": "wp-scripts lint-js",
-    "format": "wp-scripts format"
+    "lint:js:fix": "wp-scripts lint-js --fix",
+    "lint:css": "wp-scripts lint-style",
+    "lint:php": "composer run lint",
+    "format": "wp-scripts format",
+    "prepare": "husky install"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^26.0.0"
+    "@wordpress/scripts": "^26.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^13.2.2"
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx,ts,tsx}": [
+      "npm run lint:js:fix",
+      "npm run format"
+    ],
+    "*.php": [
+      "composer run fix"
+    ]
   }
 }
